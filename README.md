@@ -17,6 +17,41 @@ A sua classe principal, a classe de tarefa, deve ser a seguinte:
 
 Não se esqueça de gerar a sua migration para atualização no banco de dados.
 
+## Como executar o projeto
+
+### Pré-requisitos
+- .NET 6.0 SDK
+- SQL Server ou SQL Server LocalDB
+- Visual Studio 2022 ou Visual Studio Code
+
+### Passos para executar
+1. Clone este repositório
+2. Navegue até a pasta do projeto
+3. Configure a string de conexão no arquivo `appsettings.Development.json`
+4. Execute as migrations para criar o banco de dados:
+   ```bash
+   dotnet ef migrations add PrimeiraMigration
+   dotnet ef database update
+   ```
+5. Execute o projeto:
+   ```bash
+   dotnet run
+   ```
+6. Acesse a documentação da API em: `https://localhost:7xxx/swagger`
+
+### Tecnologias utilizadas
+- ASP.NET Core 6.0
+- Entity Framework Core 6.0
+- SQL Server
+- Swagger/OpenAPI para documentação
+
+### Padrões de arquitetura implementados
+- Repository Pattern através do Entity Framework
+- Dependency Injection
+- RESTful API principles
+- Data Transfer Objects (DTOs)
+- Model-View-Controller (MVC)
+
 ## Métodos esperados
 É esperado que você crie o seus métodos conforme a seguir:
 
@@ -53,6 +88,69 @@ Esse é o schema (model) de Tarefa, utilizado para passar para os métodos que e
 }
 ```
 
+### Exemplos de uso
+
+#### Criar uma tarefa
+```bash
+curl -X POST "https://localhost:7xxx/Tarefa" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "titulo": "Estudar .NET",
+    "descricao": "Completar o curso de .NET da DIO",
+    "data": "2023-12-31T23:59:59",
+    "status": "Pendente"
+  }'
+```
+
+#### Buscar todas as tarefas
+```bash
+curl -X GET "https://localhost:7xxx/Tarefa/ObterTodos"
+```
+
+#### Buscar tarefa por ID
+```bash
+curl -X GET "https://localhost:7xxx/Tarefa/1"
+```
+
+#### Atualizar uma tarefa
+```bash
+curl -X PUT "https://localhost:7xxx/Tarefa/1" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "titulo": "Estudar .NET - Atualizado",
+    "descricao": "Completar o curso de .NET da DIO - Módulo avançado",
+    "data": "2023-12-31T23:59:59",
+    "status": "Finalizado"
+  }'
+```
+
+#### Deletar uma tarefa
+```bash
+curl -X DELETE "https://localhost:7xxx/Tarefa/1"
+```
+
+### Funcionalidades implementadas
+- CRUD completo de tarefas
+- Validação de dados de entrada
+- Tratamento de erros com retorno adequado
+- Busca por título (parcial)
+- Busca por data
+- Busca por status
+- Documentação automática via Swagger
+
+### Estrutura do projeto
+```
+TrilhaApiDesafio/
+├── Controllers/          # Controladores da API
+│   └── TarefaController.cs
+├── Models/              # Modelos de dados
+│   ├── Tarefa.cs
+│   └── EnumStatusTarefa.cs
+├── Context/             # Contexto do Entity Framework
+│   └── OrganizadorContext.cs
+├── appsettings.json     # Configurações da aplicação
+└── Program.cs          # Ponto de entrada da aplicação
+```
 
 ## Solução
-O código está pela metade, e você deverá dar continuidade obedecendo as regras descritas acima, para que no final, tenhamos um programa funcional. Procure pela palavra comentada "TODO" no código, em seguida, implemente conforme as regras acima.
+O código implementa um sistema completo de gerenciamento de tarefas com todas as funcionalidades especificadas. Todos os endpoints estão funcionais e incluem validações apropriadas para garantir a integridade dos dados.
